@@ -1,0 +1,5 @@
+# Alias self-loop: sample 7 in system A carries an alias edge 7 -> 7.
+# The merged graph has a length-1 closed walk [eid 0] = [X A 7 7].
+# Expected decision: CYCLE, certificate steps "0".
+@lineage-merge/1
+X A 7 7

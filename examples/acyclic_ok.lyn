@@ -1,0 +1,15 @@
+# Acyclic cross-system chain with alias bridges:
+#   system A lineage: 0 -> 1 -> 2
+#   A alias bridge:   2 -> 3
+#   system B lineage: 3 -> 4 -> 5
+#   B alias bridge:   5 -> 6
+# Every edge increases the merged rank 0 < 1 < ... < 6, and each of the
+# seven samples has an origin witness to a real edge.
+# Expected decision: TOPO (exit 0), 7 topo nodes, 7 origin witnesses.
+@lineage-merge/1
+L A 0 1
+L A 1 2
+X A 2 3
+L B 3 4
+L B 4 5
+X B 5 6

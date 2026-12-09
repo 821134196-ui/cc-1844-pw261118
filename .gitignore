@@ -1,10 +1,10 @@
-
 .env
 .env.*
 !.env.example
 node_modules/
 .venv/
 __pycache__/
+*.pyc
 .claude/
 .cc-workbench/
 .next/
@@ -32,3 +32,30 @@ test-results/
 *.sqlite3-shm
 *.sqlite3-journal
 !*.traineddata.gz
+
+# ---------------------------------------------------------------------------
+# Lineage delivery: generated build outputs (sources live in coq/ src/
+# tools/ examples/; everything below is reproducible via `make`).
+# ---------------------------------------------------------------------------
+/build/
+/bin/
+/certs/
+*.lyncert
+
+# Coq compiled artifacts and generated metadata
+/coq/*.vo
+/coq/*.vok
+/coq/*.vos
+/coq/*.glob
+/coq/*.aux
+/coq/.*.aux
+/coq/ChkTmp.*
+/coq/HelloTest.*
+
+# OCaml driver artifacts (the extracted core is built under build/)
+/src/*.cmi
+/src/*.cmx
+/src/*.cmo
+/src/*.o
+/src/*.cmt
+/src/*.cmti

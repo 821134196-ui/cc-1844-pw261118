@@ -1,0 +1,15 @@
+# Cross-table cycle: the two per-system lineage graphs are each acyclic,
+# but alias bridges close a ring that mixes both systems and both kinds.
+#
+#   eid 0  L A 0 -> 1   (system A lineage edge)
+#   eid 1  X A 1 -> 2   (system A alias edge)
+#   eid 2  L B 2 -> 3   (system B lineage edge)
+#   eid 3  X B 3 -> 0   (system B alias edge)
+#
+# Closed walk in edge order: 0 -> 1 -> 2 -> 3 -> back to edge 0.
+# Expected decision: CYCLE, certificate steps "0 1 2 3".
+@lineage-merge/1
+L A 0 1
+X A 1 2
+L B 2 3
+X B 3 0
